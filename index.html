@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar Rumus Excel</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f7c6f 0%, #2ecc71 100%);
+            padding: 15px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-indicator {
+            background: white;
+            color: #0f7c6f;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .slide-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 35px;
+            width: 96%;
+            max-width: 1400px;
+            height: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-title {
+            color: #0f7c6f;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .content-section {
+            background: linear-gradient(135deg, #e8f8f5 0%, #d5f4e6 100%);
+            border-radius: 15px;
+            padding: 18px 22px;
+            margin-bottom: 15px;
+            border-left: 5px solid #27ae60;
+        }
+
+        .content-section h3 {
+            color: #0f7c6f;
+            font-size: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content-section p {
+            color: #2c3e50;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 8px 0;
+        }
+
+        .formula-box {
+            background: #fff;
+            border: 3px dashed #27ae60;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 17px;
+            color: #e74c3c;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .example-box {
+            background: #fff9e6;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 10px;
+            border: 2px solid #f39c12;
+        }
+
+        .example-box strong {
+            color: #e67e22;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 30px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-button {
+            background: white;
+            color: #0f7c6f;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-button:hover {
+            background: #27ae60;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+        ul {
+            margin: 8px 0 8px 20px;
+        }
+
+        ul li {
+            color: #2c3e50;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="presentation-container">
+   <div class="header">
+    <div class="header-title"><span class="icon">📊</span> <span id="mainTitle">Belajar Rumus Excel untuk Pemula</span>
+    </div>
+    <div class="slide-indicator"><span id="currentSlide">1</span> / <span id="totalSlides">6</span>
+    </div>
+   </div>
+   <div class="slide-container"><!-- Slide 1: SUMIF -->
+    <div class="slide active" data-slide="1">
+     <h2 class="slide-title"><span class="icon">➕</span> <span id="slide1Title">Rumus SUMIF</span></h2>
+     <div class="content-section">
+      <h3>🎯 Apa itu SUMIF?</h3>
+      <p>SUMIF adalah rumus ajaib yang bisa <strong>menjumlahkan angka</strong> tapi dengan <strong>syarat tertentu</strong>! Misalnya, kamu mau jumlahkan hanya penjualan buah Apel saja, bukan semua buah.</p>
+     </div>
+     <div class="content-section">
+      <h3>📝 Cara Menulisnya</h3>
+      <div class="formula-box">
+       =SUMIF(range, kriteria, [sum_range])
+      </div>
+     </div>
+     <div class="content-section">
+      <h3>🔍 Bedah Rumusnya</h3>
+      <ul>
+       <li><strong>range</strong> = Kolom yang mau kamu cek (misalnya kolom nama buah)</li>
+       <li><strong>kriteria</strong> = Syarat yang kamu cari (misalnya "Apel")</li>
+       <li><strong>sum_range</strong> = Kolom angka yang mau dijumlahkan (misalnya kolom harga)</li>
+      </ul>
+      <div class="example-box"><strong>Contoh:</strong> =SUMIF(A2:A10, "Apel", C2:C10)<br>
+        Artinya: "Jumlahkan harga di kolom C, tapi hanya untuk baris yang di kolom A-nya tertulis 'Apel'"
+      </div>
+     </div>
+    </div><!-- Slide 2: SUMIFS -->
+    <div class="slide" data-slide="2">
+     <h2 class="slide-title"><span class="icon">➕✨</span> <span id="slide2Title">Rumus SUMIFS</span></h2>
+     <div class="content-section">
+      <h3>🎯 Apa itu SUMIFS?</h3>
+      <p>SUMIFS adalah kakak dari SUMIF! Bedanya, ini bisa pakai <strong>banyak syarat sekaligus</strong>. Misalnya, jumlahkan penjualan Apel DAN yang harganya di atas 5000!</p>
+     </div>
+     <div class="content-section">
+      <h3>📝 Cara Menulisnya</h3>
+      <div class="formula-box">
+       =SUMIFS(sum_range, range1, kriteria1, [range2, kriteria2], ...)
+      </div>
+     </div>
+     <div class="content-section">
+      <h3>🔍 Bedah Rumusnya</h3>
+      <ul>
+       <li><strong>sum_range</strong> = Kolom angka yang mau dijumlahkan (ditulis PERTAMA!)</li>
+       <li><strong>range1</strong> = Kolom pertama yang mau dicek</li>
+       <li><strong>kriteria1</strong> = Syarat pertama</li>
+       <li><strong>range2, kriteria2</strong> = Syarat kedua (bisa ditambah terus!)</li>
+      </ul>
+      <div class="example-box"><strong>Contoh:</strong> =SUMIFS(C2:C10, A2:A10, "Apel", C2:C10, "&gt;5000")<br>
+        Artinya: "Jumlahkan harga di kolom C, untuk Apel yang harganya lebih dari 5000"
+      </div>
+     </div>
+    </div><!-- Slide 3: AVERAGEIF -->
+    <div class="slide" data-slide="3">
+     <h2 class="slide-title"><span class="icon">📊</span> <span id="slide3Title">Rumus AVERAGEIF</span></h2>
+     <div class="content-section">
+      <h3>🎯 Apa itu AVERAGEIF?</h3>
+      <p>AVERAGEIF adalah rumus untuk mencari <strong>rata-rata</strong> (nilai tengah) tapi dengan <strong>syarat tertentu</strong>. Misalnya, cari rata-rata nilai Matematika saja!</p>
+     </div>
+     <div class="content-section">
+      <h3>📝 Cara Menulisnya</h3>
+      <div class="formula-box">
+       =AVERAGEIF(range, kriteria, [average_range])
+      </div>
+     </div>
+     <div class="content-section">
+      <h3>🔍 Bedah Rumusnya</h3>
+      <ul>
+       <li><strong>range</strong> = Kolom yang mau dicek (misalnya kolom mata pelajaran)</li>
+       <li><strong>kriteria</strong> = Syarat yang dicari (misalnya "Matematika")</li>
+       <li><strong>average_range</strong> = Kolom angka yang mau dihitung rata-ratanya</li>
+      </ul>
+      <div class="example-box"><strong>Contoh:</strong> =AVERAGEIF(A2:A10, "Matematika", B2:B10)<br>
+        Artinya: "Hitung rata-rata nilai di kolom B, tapi hanya untuk Matematika"
+      </div>
+     </div>
+    </div><!-- Slide 4: AVERAGEIFS -->
+    <div class="slide" data-slide="4">
+     <h2 class="slide-title"><span class="icon">📊✨</span> <span id="slide4Title">Rumus AVERAGEIFS</span></h2>
+     <div class="content-section">
+      <h3>🎯 Apa itu AVERAGEIFS?</h3>
+      <p>AVERAGEIFS adalah versi super dari AVERAGEIF! Bisa menghitung <strong>rata-rata dengan banyak syarat</strong>. Misalnya, rata-rata nilai Matematika untuk kelas A!</p>
+     </div>
+     <div class="content-section">
+      <h3>📝 Cara Menulisnya</h3>
+      <div class="formula-box">
+       =AVERAGEIFS(average_range, range1, kriteria1, [range2, kriteria2], ...)
+      </div>
+     </div>
+     <div class="content-section">
+      <h3>🔍 Bedah Rumusnya</h3>
+      <ul>
+       <li><strong>average_range</strong> = Kolom angka yang mau dihitung rata-ratanya (PERTAMA!)</li>
+       <li><strong>range1</strong> = Kolom pertama yang dicek</li>
+       <li><strong>kriteria1</strong> = Syarat pertama</li>
+       <li><strong>range2, kriteria2</strong> = Syarat tambahan (bisa banyak!)</li>
+      </ul>
+      <div class="example-box"><strong>Contoh:</strong> =AVERAGEIFS(B2:B10, A2:A10, "Matematika", C2:C10, "Kelas A")<br>
+        Artinya: "Hitung rata-rata nilai Matematika untuk siswa Kelas A"
+      </div>
+     </div>
+    </div><!-- Slide 5: COUNTIF -->
+    <div class="slide" data-slide="5">
+     <h2 class="slide-title"><span class="icon">🔢</span> <span id="slide5Title">Rumus COUNTIF</span></h2>
+     <div class="content-section">
+      <h3>🎯 Apa itu COUNTIF?</h3>
+      <p>COUNTIF adalah rumus untuk <strong>menghitung berapa banyak</strong> sesuatu muncul dengan <strong>syarat tertentu</strong>. Misalnya, ada berapa siswa yang nilainya di atas 80?</p>
+     </div>
+     <div class="content-section">
+      <h3>📝 Cara Menulisnya</h3>
+      <div class="formula-box">
+       =COUNTIF(range, kriteria)
+      </div>
+     </div>
+     <div class="content-section">
+      <h3>🔍 Bedah Rumusnya</h3>
+      <ul>
+       <li><strong>range</strong> = Kolom yang mau dihitung (misalnya kolom nilai)</li>
+       <li><strong>kriteria</strong> = Syarat yang dicari (misalnya "&gt;80" atau "Lulus")</li>
+      </ul>
+      <div class="example-box"><strong>Contoh:</strong> =COUNTIF(B2:B10, "&gt;80")<br>
+        Artinya: "Hitung ada berapa nilai di kolom B yang lebih dari 80"<br><br><strong>Contoh 2:</strong> =COUNTIF(A2:A10, "Apel")<br>
+        Artinya: "Hitung ada berapa kali kata 'Apel' muncul di kolom A"
+      </div>
+     </div>
+    </div><!-- Slide 6: COUNTIFS -->
+    <div class="slide" data-slide="6">
+     <h2 class="slide-title"><span class="icon">🔢✨</span> <span id="slide6Title">Rumus COUNTIFS</span></h2>
+     <div class="content-section">
+      <h3>     Apa itu COUNTIFS?</h3>
+      <p>COUNTIFS adalah versi canggih dari COUNTIF! Bisa <strong>menghitung dengan banyak syarat sekaligus</strong>. Misalnya, hitung siswa kelas A yang nilainya di atas 80!</p>
+     </div>
+     <div class="content-section">
+      <h3>📝 Cara Menulisnya</h3>
+      <div class="formula-box">
+       =COUNTIFS(range1, kriteria1, [range2, kriteria2], ...)
+      </div>
+     </div>
+     <div class="content-section">
+      <h3>🔍 Bedah Rumusnya</h3>
+      <ul>
+       <li><strong>range1</strong> = Kolom pertama yang dicek</li>
+       <li><strong>kriteria1</strong> = Syarat pertama</li>
+       <li><strong>range2</strong> = Kolom kedua yang dicek</li>
+       <li><strong>kriteria2</strong> = Syarat kedua (bisa tambah terus!)</li>
+      </ul>
+      <div class="example-box"><strong>Contoh:</strong> =COUNTIFS(A2:A10, "Kelas A", B2:B10, "&gt;80")<br>
+        Artinya: "Hitung ada berapa siswa Kelas A yang nilainya lebih dari 80"<br><br><strong>Contoh 2:</strong> =COUNTIFS(C2:C10, "Apel", D2:D10, "&gt;5000", E2:E10, "Terjual")<br>
+        Artinya: "Hitung ada berapa Apel yang harganya &gt;5000 dan statusnya Terjual"
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="navigation"><button class="nav-button" id="prevBtn" onclick="changeSlide(-1)"> <span>⬅️</span> <span>Sebelumnya</span> </button>
+    <div class="progress-dots" id="progressDots">
+     <div class="dot active"></div>
+     <div class="dot"></div>
+     <div class="dot"></div>
+     <div class="dot"></div>
+     <div class="dot"></div>
+     <div class="dot"></div>
+    </div><button class="nav-button" id="nextBtn" onclick="changeSlide(1)"> <span>Selanjutnya</span> <span>➡️</span> </button>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "Belajar Rumus Excel untuk Pemula",
+            slide1_title: "Rumus SUMIF",
+            slide2_title: "Rumus SUMIFS",
+            slide3_title: "Rumus AVERAGEIF",
+            slide4_title: "Rumus AVERAGEIFS",
+            slide5_title: "Rumus COUNTIF",
+            slide6_title: "Rumus COUNTIFS",
+            background_color: "#11998e",
+            text_color: "#2c3e50",
+            primary_action_color: "#27ae60",
+            secondary_surface_color: "#e8f8f5",
+            font_family: "Comic Sans MS",
+            font_size: 16
+        };
+
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            slides[currentSlide - 1].classList.remove('active');
+            dots[currentSlide - 1].classList.remove('active');
+            
+            currentSlide += direction;
+            
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            
+            slides[currentSlide - 1].classList.add('active');
+            dots[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        async function onConfigChange(config) {
+            const baseFontStack = 'Arial, sans-serif';
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.body.style.fontSize = `${baseSize}px`;
+            
+            const mainTitleElement = document.getElementById('mainTitle');
+            if (mainTitleElement) {
+                mainTitleElement.textContent = config.main_title || defaultConfig.main_title;
+                mainTitleElement.style.fontSize = `${baseSize * 1.375}px`;
+            }
+            
+            const slideTitles = [
+                { id: 'slide1Title', key: 'slide1_title' },
+                { id: 'slide2Title', key: 'slide2_title' },
+                { id: 'slide3Title', key: 'slide3_title' },
+                { id: 'slide4Title', key: 'slide4_title' },
+                { id: 'slide5Title', key: 'slide5_title' },
+                { id: 'slide6Title', key: 'slide6_title' }
+            ];
+            
+            slideTitles.forEach(slide => {
+                const element = document.getElementById(slide.id);
+                if (element) {
+                    element.textContent = config[slide.key] || defaultConfig[slide.key];
+                }
+            });
+            
+            const slideTitleElements = document.querySelectorAll('.slide-title');
+            slideTitleElements.forEach(el => {
+                el.style.fontSize = `${baseSize * 1.75}px`;
+            });
+            
+            const contentH3 = document.querySelectorAll('.content-section h3');
+            contentH3.forEach(el => {
+                el.style.fontSize = `${baseSize * 1.25}px`;
+            });
+            
+            const contentP = document.querySelectorAll('.content-section p, ul li');
+            contentP.forEach(el => {
+                el.style.fontSize = `${baseSize * 0.9375}px`;
+            });
+            
+            const navButtons = document.querySelectorAll('.nav-button');
+            navButtons.forEach(el => {
+                el.style.fontSize = `${baseSize}px`;
+            });
+            
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, #38ef7d 100%)`;
+            
+            const textColor = config.text_color || defaultConfig.text_color;
+            const allText = document.querySelectorAll('.content-section p, ul li');
+            allText.forEach(el => {
+                el.style.color = textColor;
+            });
+            
+            const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const titles = document.querySelectorAll('.slide-title, .content-section h3');
+            titles.forEach(el => {
+                el.style.color = primaryColor;
+            });
+            
+            const surfaceColor = config.secondary_surface_color || defaultConfig.secondary_surface_color;
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(el => {
+                el.style.background = `linear-gradient(135deg, ${surfaceColor} 0%, #d5f4e6 100%)`;
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_surface_color || defaultConfig.secondary_surface_color,
+                            set: (value) => {
+                                config.secondary_surface_color = value;
+                                window.elementSdk.setConfig({ secondary_surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["slide1_title", config.slide1_title || defaultConfig.slide1_title],
+                    ["slide2_title", config.slide2_title || defaultConfig.slide2_title],
+                    ["slide3_title", config.slide3_title || defaultConfig.slide3_title],
+                    ["slide4_title", config.slide4_title || defaultConfig.slide4_title],
+                    ["slide5_title", config.slide5_title || defaultConfig.slide5_title],
+                    ["slide6_title", config.slide6_title || defaultConfig.slide6_title]
+                ])
+            });
+        }
+
+        document.getElementById('prevBtn').disabled = true;
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a0d0217472e5d5e',t:'MTc2MzUyNzAwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
